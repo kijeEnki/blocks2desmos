@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>blocks</title>
+</head>
+
+<style>
+    math {
+        text-align: left !important;
+        font-size: 150%;
+    }
+
+    math.tml-display {
+        display: math !important;
+        width: auto;
+        padding: 0.8em 0;
+    }
+
+    td {
+        border: 1px solid gray;
+        text-align: left;
+        padding: 16px;
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+    }
+</style>
+
+<body>
+    <table>
+        <tr>
+            <td>
+                <pre class="blocks">move (n) steps</pre>
+            </td>
+            <td>
+                (assuming <var>d</var> is the direction and <var>P</var> is the point to move)<br>
+                $$P\to P+n\left(\cos d,\sin d\right)$$
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">turn right (&alpha;) degrees</pre>
+            </td>
+            <td>$$d \to d - \alpha$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">turn left (&alpha;) degrees</pre>
+            </td>
+            <td>$$d \to d + \alpha$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">go to (random position v)</pre>
+            </td>
+            <td>$$P\to\left(20\operatorname{random}\left(\right)-10,20\operatorname{random}\left(\right)-10\right)$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">go to x: (X) y: (Y)</pre>
+            </td>
+            <td>$$P\to\left(X,Y\right)$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">
+glide (1) secs to (random position v)
+glide (1) secs to x: (0) y: (0)
+                </pre>
+            </td>
+            <td>(animation is a little bit difficult to implement, use a ticker)</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">point in direction (&alpha;)</pre>
+            </td>
+            <td>$$d\to\alpha$$<br>
+                <pre>
+   scratch          desmos
+       0              90
+ -90  ↻   90     180  ↺    0
+     180             270
+                </pre>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">
+change x by (dx)
+change y by (dy)
+                </pre>
+            </td>
+            <td>
+                $$P.x \to P.x + d_x$$
+                $$P.y \to P.y + d_y$$
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">
+set x to (X)
+set y to (Y)
+                </pre>
+            </td>
+            <td>
+                $$P.x \to X$$
+                $$P.y \to Y$$
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">if on edge, bounce</pre>
+            </td>
+            <td>(desmos’s plane is practically edge-less)</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">
+(x position)
+(y position)
+                </pre>
+            </td>
+            <td>
+                $$P.x$$
+                $$P.y$$
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">
+                    &lt;(a) &lt; (b)&gt;
+                    &lt;(a) &gt; (b)&gt;
+                    &lt;(a) = (b)&gt;
+                </pre>
+            </td>
+            <td>
+                $$\left\{a&lt;b\right\}$$
+                $$\left\{a&gt;b\right\}$$
+                $$\left\{a=b\right\}$$
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">
+                    &lt;(a) and (b)&gt;
+                    &lt;(a) or (b)&gt;
+                </pre>
+            </td>
+            <td>
+                $$\left\{\operatorname{total}\left(a,b\right)=\operatorname{count}\left(a,b\right)\right\}$$
+                $$\left\{\operatorname{total}\left(a,b\right)>0\right\}$$
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">&lt;not (a)&gt;</pre>
+            </td>
+            <td>$$\left\{a=1:\left\{1&lt;1\right\},1\right\}$$<br>
+                the {1&lt;1} here is used as an “obviously false” inequality.</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">
+((a) + (b))
+((a) - (b))
+((a) * (b))
+((a) / (d))
+                </pre>
+            </td>
+            <td>
+                $$a+b$$
+                $$a-b$$
+                $$ab\text{ or }a\cdot b$$
+                $$\frac{a}{b}$$
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">pick random (a) to (b)</pre>
+            </td>
+            <td>
+                the $\operatorname{random}\left(\right)$ function in desmos works differently enough (gives a number in $\left[0,1\right)$). a full port of scratch’s random block would be tedious.
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">((a) mod (b))</pre>
+            </td>
+            <td>$$\operatorname{mod}\left(a,b\right)$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">(round (a))</pre>
+            </td>
+            <td>$$\operatorname{round}\left(a\right)$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">
+((abs v) of (a))
+((floor v) of (a))
+((ceiling v) of (a))
+((sqrt v) of (a))
+((sin v) of (a))
+((cos v) of (a))
+((tan v) of (a))
+((asin v) of (a))
+((acos v) of (a))
+((atan v) of (a))
+((ln v) of (a))
+((log v) of (a))
+((e ^ v) of (a))
+((10 ^ v) of (a))
+                </pre>
+            </td>
+            <td>
+                $$\left|a\right|$$
+                $$\operatorname{floor}\left(a\right)$$
+                $$\operatorname{ceil}\left(a\right)$$
+                $$\sqrt{a}$$
+                $$\sin\left(a\right)$$
+                $$\cos\left(a\right)$$
+                $$\tan\left(a\right)$$
+                $$\arcsin\left(a\right)$$
+                $$\arccos\left(a\right)$$
+                $$\arctan\left(a\right)$$
+                $$\ln\left(a\right)$$
+                $$\log\left(a\right)$$
+                $$e^{a}$$
+                $$10^{a}$$
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">when this sprite clicked</pre>
+            </td>
+            <td>paste the needed commands in the “clickable” field in the point’s/line’s/polygon’s appearance properties.</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">forever</pre>
+            </td>
+            <td>use the ticker.</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">
+if (c) then
+    a… :: grey
+else
+    b… :: grey
+end
+                </pre>
+            </td>
+            <td>$$\left\{c:a,b\right\}$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">(distance to (P1 v))</pre>
+            </td>
+            <td>$$\left|P_{1}-P\right|$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">set [v v] to (w)</pre>
+            </td>
+            <td>$$v \to w$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">change [v v] by (w)</pre>
+            </td>
+            <td>$$v \to v + w$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">(v)</pre>
+            </td>
+            <td>$$v$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">add (j) to (l v)</pre>
+            </td>
+            <td>$$l \to \operatorname{join}\left(l, j\right)$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">delete (i) of (l v)</pre>
+            </td>
+            <td>$$l\to\operatorname{join}\left(l\left[0...i-1\right]\left[2...\right],l\left[i+1...\right]\right)\left[1...\operatorname{count}\left(l\right)-1\right]$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">delete all of (l v)</pre>
+            </td>
+            <td>$$l\to\left[\right]$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">insert (j) at (i) of (l v)</pre>
+            </td>
+            <td>$$l \to \left\{\left[1...\operatorname{count}\left(l\right)+1\right]&lt;i:l,\left[1...\operatorname{count}\left(l\right)+1\right]&gt;i:l\left[0...\right],j\right\}$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">replace item (i) of (l v) with (j)</pre>
+            </td>
+            <td>$$l \to \left\{\left[1...\operatorname{count}\left(l\right)\right]=i:j,l\right\}$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">(l :: list)</pre>
+            </td>
+            <td>$$l$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">(item (i) of (l v))</pre>
+            </td>
+            <td>$$l\left[i\right]$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">(item # of (j) in (l v))</pre>
+            </td>
+            <td>$$\left[1...\operatorname{count}\left(l\right)\right]\left[l=j\right]\left[1\right]$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">(length of (l v) :: list)</pre>
+            </td>
+            <td>$$\operatorname{count}\left(l\right)$$</td>
+        </tr>
+        <tr>
+            <td>
+                <pre class="blocks">
+define f (x) (y) (z…)
+…
+                </pre>
+            </td>
+            <td>$$f\left(x,y,z\right)=...$$</td>
+        </tr>
+
+    </table>
+    <script src="scratchblocks.min.js"></script>
+    <script>
+        scratchblocks.renderMatching('pre.blocks', {
+            style: 'scratch3',   // Optional, defaults to 'scratch2'.
+            languages: ['en'], // Optional, defaults to ['en'].
+            scale: 0.75,                // Optional, defaults to 1
+        });
+    </script>
+    <link rel="stylesheet" href="Temml-NotoSans.css">
+    <script src="temml.min.js"></script>
+    <script>
+        temml.renderMathInElement(document.body, { fences: "$+" })
+    </script>
+</body>
+
+</html>
